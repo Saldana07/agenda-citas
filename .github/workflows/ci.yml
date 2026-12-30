@@ -23,7 +23,7 @@ jobs:
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -40,7 +40,7 @@ jobs:
     name: Migraciones y pruebas pgTAP (RLS)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: supabase/setup-cli@v1
         with:
           # Misma versión que la devDependency `supabase` (el diff de tipos depende de ella).
@@ -68,7 +68,7 @@ jobs:
       EMAIL_FROM: Agenda <onboarding@resend.dev>
       CRON_SECRET: ci-cron-secret-solo-para-pruebas-0000000000
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version: 24
