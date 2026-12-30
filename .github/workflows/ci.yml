@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@v3
         with:
           # Misma versión que la devDependency `supabase` (el diff de tipos depende de ella).
           version: 3.6.0
@@ -73,7 +73,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@v3
         with:
           # Misma versión que la devDependency `supabase` (el diff de tipos depende de ella).
           version: 3.6.0
