@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <body style="font-family: Arial, sans-serif; color: #0f172a; background: #f8fafc; padding: 24px">
+    <table
+      role="presentation"
+      width="100%"
+      style="max-width: 480px; margin: 0 auto; background: #ffffff; border-radius: 12px; padding: 24px"
+    >
+      <tr>
+        <td>
+          <h1 style="font-size: 20px; margin: 0 0 16px">Entra a tu panel</h1>
+          <p style="line-height: 1.5">
+            Haz clic en el botón para continuar. El enlace es personal y vence pronto.
+          </p>
+          <p style="margin: 24px 0">
+            <a
+              href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/panel"
+              style="
+                background: #0f172a;
+                color: #ffffff;
+                padding: 12px 20px;
+                border-radius: 8px;
+                text-decoration: none;
+                display: inline-block;
+              "
+              >Entrar a Agenda</a
+            >
+          </p>
+          <p style="font-size: 12px; color: #475569">
+            Si no solicitaste este correo, ignóralo: nadie podrá entrar sin este enlace.
+          </p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

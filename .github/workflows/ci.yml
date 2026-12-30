@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  calidad:
+    name: Lint, tipos, pruebas unitarias y auditoría
+    runs-on: ubuntu-latest
+    env:
+      # Valores públicos de prueba solo para que el código compile; sin secretos reales.
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_placeholder_000000
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - name: npm audit (dependencias de producción)
+        run: npm audit --omit=dev --audit-level=high
+
+  base-de-datos:
+    name: Migraciones y pruebas pgTAP (RLS)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: supabase/setup-cli@v1
+        with:
+          # Misma versión que la devDependency `supabase` (el diff de tipos depende de ella).
+          version: 3.6.0
+      - name: Iniciar Supabase local (solo base de datos)
+        run: supabase db start
+      - name: Aplicar migraciones y semilla
+        run: supabase db reset
+      - name: Pruebas pgTAP
+        run: supabase test db
+      - name: Los tipos generados están al día
+        run: |
+          supabase gen types typescript --local --schema public > lib/database.types.ts
+          git diff --exit-code lib/database.types.ts
+
+  e2e:
+    name: Pruebas end-to-end (Playwright)
+    runs-on: ubuntu-latest
+    needs: [calidad, base-de-datos]
+    env:
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+      TURNSTILE_SECRET_KEY: 1x0000000000000000000000000000000AA
+      RATE_LIMIT_MEMORIA: "1"
+      EMAIL_FROM: Agenda <onboarding@resend.dev>
+      CRON_SECRET: ci-cron-secret-solo-para-pruebas-0000000000
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - uses: supabase/setup-cli@v1
+        with:
+          # Misma versión que la devDependency `supabase` (el diff de tipos depende de ella).
+          version: 3.6.0
+      - run: npm ci
+      - name: Iniciar Supabase local
+        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor
+      - name: Exportar claves locales de Supabase
+        run: |
+          eval "$(supabase status -o env)"
+          echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$ANON_KEY" >> "$GITHUB_ENV"
+          echo "::add-mask::$SERVICE_ROLE_KEY"
+          echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY" >> "$GITHUB_ENV"
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=chromium
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

@@ -1,0 +1,463 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* El tema oscuro sigue la preferencia del sistema (sin interruptor ni JS). */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Formularios, scrollbars y fondo inicial del navegador siguen el tema. */
+  color-scheme: light dark;
+  accent-color: var(--primary);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+/* Accesibilidad: foco siempre visible y con buen contraste. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+/* Por defecto un <fieldset> tiene min-width: min-content y desborda en móvil
+   cuando contiene filas con scroll horizontal (p. ej. el selector de días). */
+@layer base {
+  fieldset {
+    min-width: 0;
+  }
+}
+
+@layer base {
+  /* Solo redimensionar en vertical: el ancho lo controla el layout. */
+  textarea {
+    resize: vertical;
+  }
+  ::selection {
+    background-color: color-mix(in oklch, var(--primary) 25%, transparent);
+  }
+}
+
+/* Vista del cliente (reserva pública y gestión de cita): paneles de vidrio sobre
+   fondo sólido; el tema claro/oscuro sigue la preferencia del sistema. */
+@layer components {
+  .cliente {
+    --c-fondo: #f4f2f8;
+    --c-txt: #1a1530;
+    --c-txt2: #574f6e;
+    --c-apagado: #a49db8;
+    --c-vidrio: rgb(255 255 255 / 0.78);
+    --c-borde: rgb(255 255 255 / 0.75);
+    --c-brillo: rgb(255 255 255 / 0.9);
+    --c-fuerte: rgb(255 255 255 / 0.85);
+    --c-barra: rgb(250 249 253 / 0.72);
+    --c-linea: rgb(26 21 48 / 0.14);
+    --c-relleno: rgb(26 21 48 / 0.08);
+    --c-sombra: rgb(43 24 99 / 0.08);
+    --c-rojo: #c0283a;
+    --c-verde: #0e7c66;
+    --c-verde-txt: #0e7c66;
+    --c-ac: #4b2bb8;
+    --c-ac-txt: var(--c-ac);
+    min-height: 100dvh;
+    background: var(--c-fondo);
+    color: var(--c-txt);
+    accent-color: var(--c-ac);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-sans), system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    --c-fuente-titulo: inherit;
+  }
+  /* Salón de belleza: rosa frambuesa sobre fondo rubor y títulos con serif. */
+  .cliente[data-tipo="salon_belleza"] {
+    --c-fondo: #fbf4f6;
+    --c-txt: #2a1420;
+    --c-txt2: #6b4a5a;
+    --c-apagado: #c4a9b6;
+    --c-linea: rgb(42 20 32 / 0.12);
+    --c-relleno: rgb(42 20 32 / 0.07);
+    --c-sombra: rgb(120 30 70 / 0.08);
+    --c-barra: rgb(253 248 250 / 0.72);
+    --c-ac: #a3245e;
+    --c-fuente-titulo: var(--font-salon), Georgia, serif;
+  }
+  .c-titulo {
+    font-family: var(--c-fuente-titulo);
+  }
+  @media (prefers-color-scheme: dark) {
+    .cliente {
+      --c-fondo: #121019;
+      --c-txt: #f2effa;
+      --c-txt2: #b9b2cf;
+      --c-apagado: #5e5778;
+      --c-vidrio: rgb(255 255 255 / 0.07);
+      --c-borde: rgb(255 255 255 / 0.12);
+      --c-brillo: rgb(255 255 255 / 0.14);
+      --c-fuerte: rgb(255 255 255 / 0.16);
+      --c-barra: rgb(20 16 36 / 0.72);
+      --c-linea: rgb(255 255 255 / 0.12);
+      --c-relleno: rgb(255 255 255 / 0.1);
+      --c-sombra: rgb(0 0 0 / 0.35);
+      --c-rojo: #ff8593;
+      --c-verde-txt: #6fdcc0;
+      --c-ac-txt: color-mix(in oklch, var(--c-ac) 45%, white);
+    }
+    .cliente[data-tipo="salon_belleza"] {
+      --c-fondo: #170e13;
+      --c-txt: #fbeff4;
+      --c-txt2: #cfb3c1;
+      --c-apagado: #6e5663;
+      --c-linea: rgb(255 255 255 / 0.12);
+      --c-relleno: rgb(255 255 255 / 0.1);
+      --c-sombra: rgb(0 0 0 / 0.35);
+      --c-barra: rgb(30 16 24 / 0.72);
+    }
+  }
+  .cliente a:focus-visible,
+  .cliente button:focus-visible,
+  .cliente input:focus-visible,
+  .cliente textarea:focus-visible {
+    outline: 2px solid var(--c-ac-txt);
+    outline-offset: 2px;
+  }
+  /* Panel de vidrio. Sin backdrop-filter: el fondo es sólido, no hay nada que
+     difuminar, y con una decena de paneles encarecía cada repintado. */
+  .c-vidrio {
+    background: var(--c-vidrio);
+    border: 1px solid var(--c-borde);
+    box-shadow:
+      0 8px 30px var(--c-sombra),
+      inset 0 1px 0 var(--c-brillo);
+    border-radius: 14px;
+  }
+  /* Barra translúcida (navegación superior y acción inferior). */
+  .c-barra {
+    background: var(--c-barra);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+    backdrop-filter: blur(28px) saturate(170%);
+  }
+  /* Interruptor: un checkbox nativo con role="switch". */
+  .c-switch {
+    appearance: none;
+    flex: none;
+    position: relative;
+    width: 51px;
+    height: 31px;
+    margin: 0;
+    border-radius: 999px;
+    background: var(--c-relleno);
+    box-shadow: inset 0 0 0 1px var(--c-linea);
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .c-switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 27px;
+    height: 27px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
+    transition: transform 0.2s;
+  }
+  .c-switch:checked {
+    background: var(--c-ac);
+    box-shadow: none;
+  }
+  .c-switch:checked::after {
+    transform: translateX(20px);
+  }
+}
+
+/* Animaciones. Reglas para que no cuesten rendimiento:
+   - transform y opacity (las resuelve la GPU, sin recalcular la página); el
+     desenfoque solo en piezas pequeñas (título, cuadrícula de horas);
+   - cortas y sin JavaScript;
+   - la primera carga no se anima: no se retrasa el contenido inicial;
+   - nunca sobre un ancestro de .c-barra: un transform rompe position: fixed;
+   - si el sistema pide reducir el movimiento, solo queda el fundido entre pasos. */
+@keyframes c-deslizar {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--c-dx, 0), 0, 0);
+  }
+}
+@keyframes c-subir {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+@keyframes c-enfocar {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+@supports (view-transition-name: none) {
+  /* El fundido ya lo hace la transición de vista; aquí solo queda el desplazamiento. */
+  @keyframes c-deslizar {
+    from {
+      transform: translate3d(var(--c-dx, 0), 0, 0);
+    }
+  }
+}
+@keyframes c-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+@keyframes a-aparecer {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @layer components {
+    /* Cambio de paso: entra desde la derecha al avanzar y desde la izquierda al volver. */
+    .c-pasos[data-dir="adelante"] {
+      --c-dx: 28px;
+    }
+    .c-pasos[data-dir="atras"] {
+      --c-dx: -28px;
+    }
+    .c-pasos[data-dir] .c-paso-titulo,
+    .c-enfocar {
+      animation: c-enfocar 300ms ease-out backwards;
+    }
+    .c-pasos[data-dir] .c-paso > :not(.c-barra) {
+      animation: c-deslizar 260ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+    .c-subir,
+    .c-escalonado > * {
+      animation: c-subir 280ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+    .c-escalonado > :nth-child(2) {
+      animation-delay: 70ms;
+    }
+    .c-escalonado > :nth-child(3) {
+      animation-delay: 140ms;
+    }
+    .c-escalonado > :nth-child(n + 4) {
+      animation-delay: 210ms;
+    }
+    .c-pop {
+      animation: c-pop 420ms cubic-bezier(0.2, 0.8, 0.2, 1) 80ms backwards;
+    }
+    .c-pop > svg {
+      animation: c-pop 320ms cubic-bezier(0.2, 0.8, 0.2, 1) 260ms backwards;
+    }
+    /* Panel: solo opacidad, para no afectar elementos fijos o pegajosos. */
+    .a-aparecer {
+      animation: a-aparecer 160ms ease-out backwards;
+    }
+  }
+}
+
+/* Fundido entre pantallas y elementos compartidos (lib/transicion.ts). */
+::view-transition {
+  pointer-events: none; /* no bloquea los toques mientras dura */
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vt-logo {
+    view-transition-name: logo;
+  }
+  .vt-hora {
+    view-transition-name: hora;
+  }
+  .vt-resumen {
+    view-transition-name: resumen;
+  }
+  ::view-transition-group(logo),
+  ::view-transition-group(hora),
+  ::view-transition-group(resumen) {
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  ::view-transition-old(hora),
+  ::view-transition-new(hora),
+  ::view-transition-old(resumen),
+  ::view-transition-new(resumen) {
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+/* Lupa: agranda la opción bajo el foco del teclado o el puntero, para verla mejor.
+   Con "reducir movimiento" se agranda igual, pero sin animarse. */
+@layer components {
+  .c-lupa {
+    transition:
+      transform 150ms ease-out,
+      background-color 150ms,
+      color 150ms;
+  }
+  .c-lupa:has(:focus-visible) {
+    z-index: 1;
+    transform: scale(1.18);
+  }
+  @media (hover: hover) {
+    .c-lupa:hover:not(:has(:disabled)) {
+      z-index: 1;
+      transform: scale(1.12);
+    }
+  }
+  .c-lupa:active:not(:has(:disabled)) {
+    transform: scale(0.95);
+  }
+  /* Menos transparencia: barras y paneles opacos, sin desenfoque. */
+  @media (prefers-reduced-transparency: reduce) {
+    .cliente {
+      --c-vidrio: #fff;
+      --c-barra: var(--c-fondo);
+    }
+    .c-barra {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
+    .cliente {
+      --c-vidrio: color-mix(in oklch, var(--c-fondo) 90%, white);
+    }
+  }
+}
